@@ -326,7 +326,9 @@ export default function About() {
   }, [news]);
 
   const selectedPublications = useMemo(
-    () => publications.filter((pub) => selectedPublicationIds.has(pub.id)),
+    () => publications
+      .filter((pub) => selectedPublicationIds.has(pub.id))
+      .sort((a, b) => siteConfig.selectedPublicationIds.indexOf(a.id) - siteConfig.selectedPublicationIds.indexOf(b.id)),
     []
   );
 

@@ -1,6 +1,17 @@
 [
   {
     "type": "publication",
+    "badge": "AAAI 2027",
+    "icon": "FaFileAlt",
+    "iconColor": "blue.400",
+    "title": "UniMemVLA accepted at AAAI 2027 — memory-native VLA for long-horizon robotic manipulation",
+    "description": "Our UniMemVLA paper has been accepted at AAAI 2027. It uses a shared memory sequence to guide subgoal reasoning and action generation for long-horizon robot tasks.",
+    "date": "Dec 2026",
+    "sortDate": "2026-12-01",
+    "links": []
+  },
+  {
+    "type": "publication",
     "badge": "arXiv 2026",
     "icon": "FaFileAlt",
     "iconColor": "blue.400",

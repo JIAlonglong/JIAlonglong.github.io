@@ -2,10 +2,10 @@
 id: unimemvla
 title: "UniMemVLA: Memory-Native Vision-Language-Action Models for Long-Horizon Robotic Manipulation"
 authors: [Yandu Chen, Shaokun Wang, Jialong Liu, Peijun Tang, Jianan Wang, Xiang Deng]
-venue: "Research"
-venueType: under-review
-year: 2026
-status: under-review
+venue: "AAAI 2027"
+venueType: conference
+year: 2027
+status: accepted
 isFirstAuthor: false
 keywords: [Vision-Language-Action Models, Memory, Long-Horizon Manipulation]
 links: {}
