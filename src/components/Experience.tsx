@@ -374,7 +374,8 @@ const Experience: React.FC = () => {
                               alt=""
                               w="32px" h="32px"
                               borderRadius="md"
-                              objectFit="contain"
+                              objectFit="cover"
+                              objectPosition="left center"
                               fallback={
                                 <Flex
                                   w="32px" h="32px" borderRadius="md"
