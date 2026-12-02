@@ -33,7 +33,7 @@ export default function IndustryExperience() {
           </Link>
         </Box>
         <Box as="figure" w={{ base: 'full', lg: '44%' }} m={0}>
-          <video aria-label="Robot trial and world model prediction" controls playsInline preload="none"
+          <video aria-label="Robot trial and world model prediction" controls autoPlay muted loop playsInline
             poster={withBase('videos/lumo-3/outcome-comparison.jpg')} width="640" height="360"
             style={{ width: '100%', height: 'auto', borderRadius: 6 }}>
             <source src={withBase('videos/lumo-3/outcome-comparison.mp4')} type="video/mp4" />

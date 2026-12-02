@@ -43,7 +43,7 @@
   </nav>
   <article id="scene" aria-labelledby="scene-title">
     <figure>
-      <video controls playsinline preload="none" poster="videos/lumo-3/scene-replay.jpg" aria-labelledby="scene-title" aria-describedby="scene-caption" src="videos/lumo-3/scene-replay.mp4"></video>
+      <video controls muted loop playsinline preload="none" poster="videos/lumo-3/scene-replay.jpg" aria-labelledby="scene-title" aria-describedby="scene-caption" src="videos/lumo-3/scene-replay.mp4"></video>
       <figcaption id="scene-caption">Top row: real robot. Bottom row: simulation. Each row shows the head and wrist views of one run.</figcaption>
     </figure>
     <div><p class="label">01 / 03</p><h2 id="scene-title">A tabletop task in two settings</h2>
@@ -51,7 +51,7 @@
   </article>
   <article id="grasp" aria-labelledby="grasp-title">
     <figure>
-      <video controls playsinline preload="none" poster="videos/lumo-3/missed-grasp.jpg" aria-labelledby="grasp-title" aria-describedby="grasp-caption" src="videos/lumo-3/missed-grasp.mp4"></video>
+      <video controls muted loop playsinline preload="none" poster="videos/lumo-3/missed-grasp.jpg" aria-labelledby="grasp-title" aria-describedby="grasp-caption" src="videos/lumo-3/missed-grasp.mp4"></video>
       <figcaption id="grasp-caption">Wrist-camera recording from a real grasp attempt.</figcaption>
     </figure>
     <div><p class="label">02 / 03</p><h2 id="grasp-title">Finding a missed grasp</h2>
@@ -59,7 +59,7 @@
   </article>
   <article id="prediction" aria-labelledby="prediction-title">
     <figure>
-      <video controls playsinline preload="none" poster="videos/lumo-3/outcome-comparison.jpg" aria-labelledby="prediction-title" aria-describedby="prediction-caption" src="videos/lumo-3/outcome-comparison.mp4"></video>
+      <video controls muted loop playsinline preload="none" poster="videos/lumo-3/outcome-comparison.jpg" aria-labelledby="prediction-title" aria-describedby="prediction-caption" src="videos/lumo-3/outcome-comparison.mp4"></video>
       <figcaption id="prediction-caption">Left column: recorded robot actions. Right column: predicted outcomes for those actions.</figcaption>
     </figure>
     <div><p class="label">03 / 03</p><h2 id="prediction-title">What happens after contact?</h2>
@@ -75,6 +75,8 @@
       slide.hidden = slide !== current;
       if (slide.hidden) slide.querySelector('video').pause();
     }
+    // Native controls stay available if the browser blocks automatic playback.
+    current.querySelector('video').play().catch(() => {});
     for (const link of links) {
       if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
