@@ -19,7 +19,11 @@ export default function UndergraduateHighlights() {
       </Flex>
       <Stack direction={{ base: 'column', md: 'row' }} spacing={[3, 5]} align="center">
         <Box flex="1">
-          <Heading as="h3" size="sm">ROBOCON · National First Prize, 2023</Heading>
+          <HStack spacing={3}>
+            <Image src={withBase('images/logos/robocon-china.webp')} alt="ROBOCON China"
+              w="64px" h="42px" objectFit="contain" bg="white" p={1} borderRadius="sm" />
+            <Heading as="h3" size="sm">ROBOCON · National First Prize, 2023</Heading>
+          </HStack>
           <Text fontSize="sm" color={muted} lineHeight="tall" my={2}>
             I captained Guangdong University of Technology’s team and worked on Rabbit’s control software.
             For the 2024 competition, I worked on R1’s motors and R2’s autonomous navigation.

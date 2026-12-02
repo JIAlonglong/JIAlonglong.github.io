@@ -133,6 +133,7 @@ export interface ProjectItem {
   highlights?: string[]
   featuredImage?: string
   featuredImageCaption?: string
+  badgeLogo?: { src: string; alt: string }
   isOpenSource?: boolean
   role?: 'independent' | 'lead' | 'tech-lead' | 'maintainer' | 'core-contributor' | 'contributor'
   story?: string

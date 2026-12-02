@@ -5,6 +5,8 @@ date: 2026-01-01
 tags: [Reinforcement Learning, Legged Robots, Mamba, EKF, Isaac Gym, Zero-shot Transfer]
 isOpenSource: true
 badge: "🤖 IROS 2026"
+featuredImage: /images/projects/real-go2-stairs.webp
+featuredImageCaption: "Successive positions of a Unitree Go2 climbing stairs with the REAL policy."
 featured: true
 story: Getting a real robot to do parkour without ever training on real hardware — zero-shot transfer is wild when it actually works.
 ---

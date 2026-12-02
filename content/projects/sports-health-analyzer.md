@@ -5,6 +5,8 @@ date: 2024-06-01
 tags: [CNN, LSTM, TensorFlow Lite, STM32, ROS, Edge AI]
 isOpenSource: false
 badge: "🏃 Edge AI"
+featuredImage: /images/projects/sports-health-analyzer.webp
+featuredImageCaption: "System overview showing the shoe, portable server and companion app."
 featured: false
 ---
 

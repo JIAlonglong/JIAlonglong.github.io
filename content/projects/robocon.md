@@ -5,6 +5,9 @@ date: 2024-08-01
 tags: [ROS, STM32, C/C++, Behavior Tree, SLAM, Path Planning, Competition]
 isOpenSource: true
 badge: "🏆 1st Prize National"
+badgeLogo:
+  src: /images/logos/robocon-china.webp
+  alt: ROBOCON China
 featured: true
 role: core-contributor
 featuredImage: /images/undergraduate/rabbit.webp

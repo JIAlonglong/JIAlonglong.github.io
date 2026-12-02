@@ -144,6 +144,10 @@ const FlowNode: React.FC<{
         {/* Badges */}
         {item.badge && (
           <HStack spacing={1.5} mb={2} flexWrap="wrap">
+            {item.badgeLogo && (
+              <Image src={withBase(item.badgeLogo.src)} alt={item.badgeLogo.alt}
+                w="50px" h="32px" objectFit="contain" bg="white" p="3px" borderRadius="sm" />
+            )}
             <Text fontSize="2xs" fontFamily="mono" px={2} py={0.5} borderRadius="sm"
               border={`1px solid ${ct.border}`} color={ct.color}
               bg={isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'}>
