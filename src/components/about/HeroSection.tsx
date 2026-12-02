@@ -116,41 +116,29 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
               </MotionText>
             </MotionText>
 
-            <HStack
-              spacing={[1, 2]}
-              mb={[2, 3, 4]}
-              justify={['center', 'center', 'flex-start']}
-              flexWrap="wrap"
-              w="full"
-            >
-              <Text color="yellow.400" fontSize={["xs", "sm"]}>$</Text>
-              <Text fontSize={["xs", "sm"]} color={useColorModeValue('gray.600', 'gray.400')}>Sometimes I</Text>
-              <Box h={["18px", "20px", "24px"]} overflow="hidden">
-                <MotionBox
-                  animate={{ y: [0, -18, -36, -54, -72, -90, 0] }}
-                  transition={{
-                    duration: 8,
-                    times: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9],
-                    repeat: Infinity,
-                    ease: "linear"
-                  }}
-                >
-                  {siteOwner.rotatingSubtitles.map((text, index) => (
-                    <Text
-                      key={index}
-                      h={["18px", "20px", "24px"]}
-                      color="cyan.400"
-                      fontWeight="bold"
-                      fontSize={["xs", "sm"]}
-                      fontFamily="mono"
-                    >
-                      {text}
-                    </Text>
-                  ))}
-                </MotionBox>
+            <Stack direction={{ base: 'column', lg: 'row' }} align="center" spacing={4} w="full" py={2}>
+              <Box flex="1" textAlign={{ base: 'center', md: 'left' }}>
+                <Heading as="h2" size="md" color={headingColor} lineHeight="short">
+                  {siteConfig.researchSpotlight.title}
+                </Heading>
+                <Text mt={2} fontSize="sm" color={textColor} lineHeight="tall">
+                  {siteConfig.researchSpotlight.description}
+                </Text>
               </Box>
-            </HStack>
-
+              <Box as="figure" m={0} w="full" maxW="290px">
+                <SimpleGrid columns={2} gap={1}>
+                  {siteConfig.researchSpotlight.images.map(({ file, alt }) => (
+                    <Image key={file} src={withBase(`images/${file}`)} alt={alt}
+                      w="full" aspectRatio={1.55} objectFit="cover" borderRadius="sm" />
+                  ))}
+                </SimpleGrid>
+                <Text as="figcaption" mt={1} fontSize="xs" color={textColor}>
+                  <Link href={siteConfig.researchSpotlight.source} isExternal textDecoration="underline">
+                    {siteConfig.researchSpotlight.caption}
+                  </Link>
+                </Text>
+              </Box>
+            </Stack>
 
             <Box w="full" borderTop="1px dashed" borderColor={useColorModeValue('gray.200', 'gray.700')} />
 

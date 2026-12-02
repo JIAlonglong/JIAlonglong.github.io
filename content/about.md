@@ -23,8 +23,8 @@ journeyPhases:
   - period: "Apr 2026 - Present"
     title: Robot Algorithm Researcher
     org: Astribot (Frontier Tech Exploration Center AI Lab)
-    description: Research on robot foundation models and Vision-Language-Action (VLA) frameworks for autonomous manipulation. Developing novel algorithms for embodied AI and multi-modal perception, contributing to generalist robotics through large-scale model training and evaluation.
-    tags: [VLA, Foundation Models, Embodied AI, Multi-modal Perception]
+    description: As a **core contributor to LUMO-3**, I work on large-scale training for a world model that predicts the effects of robot actions. I build simulation scenes, collect trajectories, and check predicted outcomes against real robot trials.
+    tags: [World Models, Large-Scale Training, Robot Manipulation]
 mentorship:
   heading: Collaborators
   description: Open to collaboration on embodied AI, LLM agents, and intelligent robot systems.

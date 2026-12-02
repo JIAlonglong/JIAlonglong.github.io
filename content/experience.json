@@ -27,12 +27,11 @@
       "category": "industry",
       "roleType": "research",
       "isCurrent": true,
-      "summary": "Robotics Fundamental Model and VLA research at Frontier Tech Exploration Center AI Lab.",
+      "summary": "Core contributor to LUMO-3, Astribot’s action-conditioned world model for robotic manipulation.",
       "highlights": [
-        "Research on robot foundation models and Vision-Language-Action (VLA) frameworks for autonomous manipulation.",
-        "Developing novel algorithms for embodied AI and multi-modal perception in robotic systems.",
-        "Contributing to the advancement of generalist robotics through large-scale model training and evaluation.",
-        "Collaborating with cross-functional team to integrate research findings into real-world robotic applications."
+        "Built simulation scenes and collected manipulation trajectories for model development.",
+        "Trained the world model at scale and tuned how its predictions respond to robot actions.",
+        "Compared predicted and observed outcomes on real robot trials and evaluated task progress from video."
       ],
       "people": [
         { "name": "Jianan Wang", "role": "Mentor" },
