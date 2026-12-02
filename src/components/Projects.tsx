@@ -45,6 +45,7 @@ const buildThemes = (dk: boolean): Record<ProjectItem['category'], CatThemeWithA
 
 /* ── Role config ───────────────────────────────────────────────── */
 const roleConfig: Record<string, { text: string; icon: IconType; color: (d: boolean) => string }> = {
+  contributor: { text: 'contributor', icon: FaUser, color: d => d ? '#88c0d0' : '#2a769c' },
   'core-contributor': { text: 'core contributor', icon: FaUser, color: d => d ? '#88c0d0' : '#2a769c' },
   independent: { text: 'independent', icon: FaUser,   color: d => d ? '#ebcb8b' : '#c47d46' },
   lead:        { text: 'lead',        icon: FaCrown,  color: d => d ? '#d08770' : '#b35a2e' },

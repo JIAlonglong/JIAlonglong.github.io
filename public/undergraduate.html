@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two ROBOCON seasons and two undergraduate robotics projects by Jialong Liu at Guangdong University of Technology.">
+<title>Undergraduate robotics · Jialong Liu</title>
+<link rel="icon" href="./logo-icon.svg">
+<style>
+:root{color-scheme:dark;--bg:#12191c;--paper:#1b2428;--line:#39474a;--text:#f2f3ec;--muted:#bbc6c4;--accent:#f4cd7b;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1190px;margin:auto;padding:clamp(16px,4vw,54px)}a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header,.controls{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}header a,.meta,nav,figcaption,.controls{font:500 .82rem/1.5 ui-monospace,monospace}
+header a,.result{color:var(--accent)}header span{color:var(--muted);text-align:right}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(1.65rem,3.5vw,2.7rem);letter-spacing:-.035em;margin:1.2rem 0 .85rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}nav a,button{padding:.4rem .75rem;border:1px solid var(--line);border-radius:4px;text-decoration:none}nav [aria-current="step"]{background:var(--accent);border-color:var(--accent);color:#242018}
+article{scroll-margin-top:12px;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:start;gap:clamp(16px,3vw,38px);padding:clamp(16px,3vw,36px);margin-bottom:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+[hidden]{display:none!important}.meta{color:var(--muted)}h2{font-size:clamp(1.7rem,3.9vw,3.3rem);line-height:1.05;letter-spacing:-.035em;margin:.6rem 0 .8rem;text-wrap:balance}
+.result{font-weight:650;margin-bottom:1rem}.body p+p{margin-top:.9rem}.body p{max-width:60ch}.visuals{display:grid;gap:.85rem}.visuals img{display:block;width:100%;height:auto;border-radius:4px}.secondary{display:grid;grid-template-columns:minmax(92px,30%) 1fr;align-items:center;gap:.85rem;border-top:1px solid var(--line);padding-top:.8rem}.portrait{max-width:260px;margin:auto}
+figcaption{color:var(--muted);margin-top:.4rem}.secondary figcaption{margin:0}.controls{color:var(--muted)}.controls div{display:flex;gap:.45rem}button{color:var(--text);background:var(--paper);font:inherit;cursor:pointer}button:disabled{opacity:.35;cursor:default}
+@media(max-width:720px){article{grid-template-columns:1fr}main{padding:16px}header span{max-width:52%}nav a{padding:.35rem .55rem}.portrait{max-width:210px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./#undergraduate-highlights">← Jialong Liu</a><span>Guangdong University of Technology · 2021–2025</span></header>
+<h1>Undergraduate robotics</h1>
+<nav aria-label="Project slides">
+  <a href="#robocon-2023">ROBOCON ’23</a><a href="#robocon-2024">ROBOCON ’24</a><a href="#rolling">Rolling control</a><a href="#touch">Touch sensing</a>
+</nav>
+<article id="robocon-2023" aria-labelledby="rabbit-title">
+  <div><p class="meta">22nd National ROBOCON · 2023</p>
+    <h2 id="rabbit-title">Rabbit on the ring field</h2><p class="result">National First Prize · GDUT team captain</p>
+    <div class="body"><p>Our robot had to reach a pickup point, collect a ring and score on a target post. I captained the GDUT team and was responsible for Rabbit’s control software.</p>
+    <p>I brought the chassis, gimbal and launcher into a common ROS control system. A behavior tree coordinated the sequence, so we could change a match strategy and retry an action without rewriting the motor controllers.</p></div></div>
+  <figure class="visuals"><img src="images/undergraduate/rabbit.webp" width="1040" height="693" alt="GDUT’s wheeled Rabbit robot with its angled ring launcher on the blue competition field"><figcaption>Rabbit on the competition field during the 2023 “Flower of Angkor” season.</figcaption></figure>
+</article>
+<article id="robocon-2024" aria-labelledby="r2-title">
+  <div><p class="meta">23rd National ROBOCON · 2024</p>
+    <h2 id="r2-title">Getting R2 to the right box</h2><p class="result">National Second Prize, Operation Challenge<br>National Third Prize, Programming Challenge</p>
+    <div class="body"><p>R2 had to navigate to a storage area and deliver colored balls to designated boxes. I led R2 controls. Our Mid-360 LiDAR produced scans at 10 Hz, so we used IMU readings between scans to update the robot’s pose at 50 Hz.</p>
+    <p>I worked on the path tracker and checked the driven trajectory against the planned curve in RViz. Earlier that season, I developed motor position control and homing for R1.</p></div></div>
+  <div class="visuals"><figure><img src="images/undergraduate/r2-field.webp" width="1080" height="721" alt="The R2 competition robot lifting a pink ball on the field"><figcaption>R2 handling a ball on the competition field.</figcaption></figure>
+  <figure class="secondary"><img src="images/undergraduate/r1-design.webp" width="515" height="330" alt="CAD rendering of the R1 robot chassis and its mechanisms"><figcaption>The R1 chassis and mechanisms for the same season.</figcaption></figure></div>
+</article>
+<article id="rolling" aria-labelledby="sphere-title">
+  <div><p class="meta">Senior design project · 2024</p><h2 id="sphere-title">Controlling a rolling sphere</h2>
+    <div class="body"><p>Our team built a prototype with a spherical body for ground travel and four ducted rotors for flight. My work focused on how the robot rolled.</p>
+    <p>I used a simplified dynamics model to build a model predictive controller. I tuned the prediction horizon and control weights to make the sphere follow a reference trajectory.</p></div></div>
+  <div class="visuals"><figure><img src="images/undergraduate/sphere-design.webp" width="876" height="589" alt="CAD rendering of a spherical robot flanked by four ducted rotors"><figcaption>The spherical body and four rotor ducts in the team’s CAD model.</figcaption></figure>
+  <figure class="secondary"><img src="images/undergraduate/sphere-rolling.webp" width="425" height="240" alt="Physical prototype during an indoor ground test"><figcaption>The physical prototype during a rolling test.</figcaption></figure></div>
+</article>
+<article id="touch" aria-labelledby="arm-title">
+  <div><p class="meta">GDUT laboratory project · Summer 2023</p><h2 id="arm-title">Measuring contact with a robot arm</h2>
+    <div class="body"><p>We used a JAKA arm and a six-axis force sensor to study how contact forces changed as a probe moved over a tissue sample.</p>
+    <p>I worked through the arm’s forward and inverse kinematics in MATLAB, then adapted its ROS controls to repeat a motion at different depths and speeds. The resulting force traces let the team compare contact conditions across trials.</p></div></div>
+  <figure class="portrait"><img src="images/undergraduate/arm-bench.webp" width="245" height="323" style="max-width:100%;height:auto" alt="Red and white JAKA arm mounted on the laboratory workbench"><figcaption>The JAKA arm at the GDUT test bench.</figcaption></figure>
+</article>
+<footer class="controls" hidden><span aria-live="polite" id="position"></span><div><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div></footer>
+</main>
+<script>
+const slides = Array.from(document.querySelectorAll('article'));
+const links = Array.from(document.querySelectorAll('nav a'));
+const previous = document.getElementById('prev');
+const next = document.getElementById('next');
+let current = 0;
+function display() {
+  current = Math.max(0, slides.findIndex(slide => '#' + slide.id === location.hash));
+  slides.forEach((slide, i) => { slide.hidden = i !== current; });
+  links.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  });
+  previous.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  document.getElementById('position').textContent = (current + 1) + ' / ' + slides.length;
+}
+function move(delta) {
+  if (slides[current + delta]) location.hash = slides[current + delta].id;
+}
+previous.addEventListener('click', () => move(-1));
+next.addEventListener('click', () => move(1));
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    move(e.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+window.addEventListener('hashchange', display);
+document.querySelector('footer').hidden = false;
+display();
+</script>
+</body>
+</html>

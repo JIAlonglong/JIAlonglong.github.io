@@ -133,7 +133,7 @@ export interface ProjectItem {
   highlights?: string[]
   featuredImage?: string
   isOpenSource?: boolean
-  role?: 'independent' | 'lead' | 'tech-lead' | 'maintainer' | 'core-contributor'
+  role?: 'independent' | 'lead' | 'tech-lead' | 'maintainer' | 'core-contributor' | 'contributor'
   story?: string
   badge?: string
   featured?: boolean

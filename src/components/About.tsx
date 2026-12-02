@@ -7,6 +7,7 @@ import DynamicIcon from './DynamicIcon'
 // Import sub-components
 import HeroSection from './about/HeroSection'
 import IndustryExperience from './about/IndustryExperience'
+import UndergraduateHighlights from './about/UndergraduateHighlights'
 import Footer from './about/Footer'
 import VisitorMap from './about/VisitorMap'
 import NewsTimeline from './about/NewsTimeline'
@@ -394,6 +395,8 @@ export default function About() {
                     </Box>
                   </VStack>
                 </Box>
+
+                <UndergraduateHighlights />
 
                 {/* About Section */}
                 <Box w="full">
