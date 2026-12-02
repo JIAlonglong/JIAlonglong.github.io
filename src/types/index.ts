@@ -132,6 +132,7 @@ export interface ProjectItem {
   category: 'robotics' | 'nlp' | 'web-app' | 'data' | 'tooling' | 'healthcare'
   highlights?: string[]
   featuredImage?: string
+  featuredImageCaption?: string
   isOpenSource?: boolean
   role?: 'independent' | 'lead' | 'tech-lead' | 'maintainer' | 'core-contributor' | 'contributor'
   story?: string

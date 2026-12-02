@@ -69,7 +69,7 @@
       "category": "industry",
       "roleType": "sde",
       "highlights": [
-        "Developed ROS2 end-to-end control pipeline for DexMano / 高山D22 PRO dexterous hand and UR16e arm.",
+        "Contributed to Botyard’s ros2_control foundation for dexterous hands, working with the DexMano / Gaoshan D22 Pro hand and UR16e arm.",
         "Optimized arm path planning with MoveIt! and real-time feedback.",
         "Built CAN/RS485 real-time communication protocol at 100Hz+ for tendon-driven dexterous hand.",
         "Company backed by MiraclePlus (YC China) with AMD (Xilinx) embodied AI compute platform partnership."

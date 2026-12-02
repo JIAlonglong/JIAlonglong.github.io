@@ -162,13 +162,16 @@ const FlowNode: React.FC<{
               cursor="zoom-in" overflow="hidden" borderRadius="sm"
               onClick={() => {
                 const img = item.featuredImage
-                if (img) onImageClick(withBase(img) as string, item.title)
+                if (img) onImageClick(withBase(img) as string, item.featuredImageCaption ?? item.title)
               }}
             >
-              <Image src={withBase(item.featuredImage!)} alt={item.title}
-                w="full" h="full" objectFit="contain"
+              <Image src={withBase(item.featuredImage!)} alt={item.featuredImageCaption ?? item.title}
+                w="full" h={item.featuredImageCaption ? "auto" : "full"} objectFit="contain"
                 bg={isDark ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.02)'} p={1}
                 transition="transform 0.3s" _hover={{ transform: 'scale(1.03)' }} />
+              {item.featuredImageCaption && (
+                <Text mt={1} color={termSecondary} fontSize="xs">{item.featuredImageCaption}</Text>
+              )}
             </Box>
           )}
 
