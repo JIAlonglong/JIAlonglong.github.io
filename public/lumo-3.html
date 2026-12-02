@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jialong Liu’s ongoing work on Astribot’s LUMO-3 action world model, illustrated with three robot manipulation demos.">
+  <meta name="description" content="Jialong Liu’s ongoing work on Astribot’s LUMO-3 action world model, illustrated with robot manipulation and progress scoring demos.">
   <title>LUMO-3 at Astribot · Jialong Liu</title>
   <link rel="icon" href="./logo-icon.svg">
   <style>
@@ -24,6 +24,9 @@
     article{scroll-margin-top:1rem;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:center;background:#182225;border:1px solid var(--line);border-radius:10px;padding:clamp(.8rem,2vw,1.6rem);margin-bottom:1rem}
     [hidden]{display:none!important}
     video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#080f10;border-radius:5px}
+    #progress{grid-template-columns:1fr}
+    #progress>div{grid-row:1}
+    #progress video{aspect-ratio:10/3}
     figcaption,.label{font-size:.85rem;color:var(--muted);margin-top:.5rem}
     .label{color:var(--mint);margin:0}
     h2{font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.16;letter-spacing:-.025em;margin:.45rem 0 .8rem}
@@ -35,18 +38,19 @@
 <main>
   <header><a href="./#industry-experience">← Jialong Liu</a><span class="meta">Astribot · Ongoing</span></header>
   <h1>LUMO-3 action world model</h1>
-  <p class="intro">At Astribot, I work on large-scale world model training. These clips show three parts of my work, from building manipulation scenes and reviewing robot recordings to evaluating predictions.</p>
+  <p class="intro">At Astribot, I work on large-scale world model training. These demos cover simulation scenes, grasp review, world model predictions, and video progress scoring.</p>
   <nav aria-label="Demo slides">
     <a href="#scene">1. Scene replay</a>
     <a href="#grasp">2. Grasp review</a>
     <a href="#prediction">3. Prediction</a>
+    <a href="#progress">4. Progress scoring</a>
   </nav>
   <article id="scene" aria-labelledby="scene-title">
     <figure>
       <video controls muted loop playsinline preload="none" poster="videos/lumo-3/scene-replay.jpg" aria-labelledby="scene-title" aria-describedby="scene-caption" src="videos/lumo-3/scene-replay.mp4"></video>
       <figcaption id="scene-caption">Top row: real robot. Bottom row: simulation. Each row shows the head and wrist views of one run.</figcaption>
     </figure>
-    <div><p class="label">01 / 03</p><h2 id="scene-title">A tabletop task in two settings</h2>
+    <div><p class="label">01 / 04</p><h2 id="scene-title">A tabletop task in two settings</h2>
       <p>I built a simulation scene for the Astribot S1 and collected manipulation trajectories. Here the real and simulated robots each move a can into a tray in separate runs.</p></div>
   </article>
   <article id="grasp" aria-labelledby="grasp-title">
@@ -54,7 +58,7 @@
       <video controls muted loop playsinline preload="none" poster="videos/lumo-3/missed-grasp.jpg" aria-labelledby="grasp-title" aria-describedby="grasp-caption" src="videos/lumo-3/missed-grasp.mp4"></video>
       <figcaption id="grasp-caption">Wrist-camera recording from a real grasp attempt.</figcaption>
     </figure>
-    <div><p class="label">02 / 03</p><h2 id="grasp-title">Finding a missed grasp</h2>
+    <div><p class="label">02 / 04</p><h2 id="grasp-title">Finding a missed grasp</h2>
       <p>The gripper closes, but the egg stays in the bin. I reviewed robot recordings and collected cases like this one so the training data included what happens when a grasp fails.</p></div>
   </article>
   <article id="prediction" aria-labelledby="prediction-title">
@@ -62,8 +66,16 @@
       <video controls muted loop playsinline preload="none" poster="videos/lumo-3/outcome-comparison.jpg" aria-labelledby="prediction-title" aria-describedby="prediction-caption" src="videos/lumo-3/outcome-comparison.mp4"></video>
       <figcaption id="prediction-caption">Left column: recorded robot actions. Right column: predicted outcomes for those actions.</figcaption>
     </figure>
-    <div><p class="label">03 / 03</p><h2 id="prediction-title">What happens after contact?</h2>
+    <div><p class="label">03 / 04</p><h2 id="prediction-title">What happens after contact?</h2>
       <p>I compare the model’s predictions with real executions. Watch the egg as the gripper moves away in the top row, and the yellow helmet as the robot lowers it toward the toy in the bottom row.</p></div>
+  </article>
+  <article id="progress" aria-labelledby="progress-title">
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="videos/lumo-3/progress-score.jpg" aria-labelledby="progress-title" aria-describedby="progress-caption" src="videos/lumo-3/progress-score.mp4"></video>
+      <figcaption id="progress-caption">Blue shows the score before training, red after training. The dashed line marks the fraction of the demonstration that has elapsed.</figcaption>
+    </figure>
+    <div><p class="label">04 / 04</p><h2 id="progress-title">Scoring a stamping task</h2>
+      <p>I trained a video scorer to estimate how far a robot is through a task. In this RoboTwin simulation, follow the orange cursor as the robot reaches for the stamp. Early in the clip, the trained scorer gives a lower estimate, closer to the time reference.</p></div>
   </article>
 </main>
 <script>

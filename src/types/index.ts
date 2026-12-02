@@ -122,6 +122,7 @@ export interface ProjectLink {
 }
 
 export interface ProjectItem {
+  id?: string
   title: string
   summary: string
   link?: string
@@ -132,7 +133,7 @@ export interface ProjectItem {
   highlights?: string[]
   featuredImage?: string
   isOpenSource?: boolean
-  role?: 'independent' | 'lead' | 'tech-lead' | 'maintainer'
+  role?: 'independent' | 'lead' | 'tech-lead' | 'maintainer' | 'core-contributor'
   story?: string
   badge?: string
   featured?: boolean

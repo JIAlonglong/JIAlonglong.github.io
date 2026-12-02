@@ -1,4 +1,5 @@
 import { Badge, Box, Flex, Heading, Image, Link, Stack, Text, useColorModeValue } from '@chakra-ui/react'
+import { projects } from '@/data'
 import { withBase } from '@/utils/asset'
 
 export default function IndustryExperience() {
@@ -6,6 +7,8 @@ export default function IndustryExperience() {
   const background = useColorModeValue('gray.50', 'gray.800')
   const muted = useColorModeValue('gray.600', 'gray.400')
   const accent = useColorModeValue('cyan.700', 'cyan.300')
+  const project = projects.find(item => item.id === 'lumo-3')
+  if (!project) return null
   return (
     <Box as="section" id="industry-experience" aria-labelledby="industry-heading" scrollMarginTop="5rem">
       <Flex align="center" gap={3} mb={4}>
@@ -19,18 +22,18 @@ export default function IndustryExperience() {
           <Flex gap={2} align="center" wrap="wrap" mb={2}>
             <Image src={withBase('images/logos/astribot.png')} alt="" boxSize="22px" />
             <Text fontFamily="mono" fontWeight="semibold">Astribot</Text>
-            <Badge colorScheme="teal">Ongoing</Badge>
+            <Badge colorScheme="teal">{project.badge}</Badge>
           </Flex>
-          <Heading as="h3" size="lg" lineHeight="short">LUMO-3 action world model</Heading>
+          <Heading as="h3" size="lg" lineHeight="short">{project.title}</Heading>
           <Text fontSize="sm" color={muted} mt={1}>Robot Algorithm Researcher · Apr 2026 – present</Text>
-          <Text mt={4} lineHeight="tall">
-            As a core contributor to LUMO-3, I train world models at scale on robot manipulation data.
-            I build simulation scenes, curate examples of missed grasps from real robot recordings,
-            and check how closely the model predicts what happens during a task.
-          </Text>
-          <Link display="inline-block" mt={4} color={accent} fontWeight="semibold" href={withBase('lumo-3.html')}>
-            View the three demo slides →
-          </Link>
+          <Text mt={4} lineHeight="tall">{project.summary}</Text>
+          <Flex mt={4} gap={4} wrap="wrap">
+            {project.extraLinks?.map(link => (
+              <Link key={link.url} color={accent} fontWeight="semibold" href={withBase(link.url)}>
+                {link.label} →
+              </Link>
+            ))}
+          </Flex>
         </Box>
         <Box as="figure" w={{ base: 'full', lg: '44%' }} m={0}>
           <video aria-label="Robot trial and world model prediction" controls autoPlay muted loop playsInline

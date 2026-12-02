@@ -45,6 +45,7 @@ const buildThemes = (dk: boolean): Record<ProjectItem['category'], CatThemeWithA
 
 /* ── Role config ───────────────────────────────────────────────── */
 const roleConfig: Record<string, { text: string; icon: IconType; color: (d: boolean) => string }> = {
+  'core-contributor': { text: 'core contributor', icon: FaUser, color: d => d ? '#88c0d0' : '#2a769c' },
   independent: { text: 'independent', icon: FaUser,   color: d => d ? '#ebcb8b' : '#c47d46' },
   lead:        { text: 'lead',        icon: FaCrown,  color: d => d ? '#d08770' : '#b35a2e' },
   'tech-lead': { text: 'tech-lead',   icon: FaCog,    color: d => d ? '#88c0d0' : '#2a769c' },
@@ -285,7 +286,7 @@ const Projects: React.FC = () => {
   const themes = useMemo(() => buildThemes(isDark), [isDark])
 
   const projects = useMemo<TP[]>(() =>
-    projectData.map((p, i) => ({ ...p, id: `p-${i}` }))
+    projectData.map((p, i) => ({ ...p, id: p.id ?? `p-${i}` }))
   , [])
 
   /* ── Tabs ── */
