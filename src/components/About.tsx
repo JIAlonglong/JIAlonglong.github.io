@@ -6,6 +6,7 @@ import DynamicIcon from './DynamicIcon'
 
 // Import sub-components
 import HeroSection from './about/HeroSection'
+import IndustryExperience from './about/IndustryExperience'
 import Footer from './about/Footer'
 import VisitorMap from './about/VisitorMap'
 import NewsTimeline from './about/NewsTimeline'
@@ -361,6 +362,8 @@ export default function About() {
 
               {/* Main Content Sections */}
               <VStack spacing={[6, 8, 10]} align="stretch" mt={[4, 6, 8]}>
+                <IndustryExperience />
+
                 {/* Publications Section */}
                 <Box w="full">
                   <Flex align="center" gap={3} mb={[3, 4]}>

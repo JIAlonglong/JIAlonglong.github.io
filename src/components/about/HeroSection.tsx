@@ -116,29 +116,9 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
               </MotionText>
             </MotionText>
 
-            <Stack direction={{ base: 'column', lg: 'row' }} align="center" spacing={4} w="full" py={2}>
-              <Box flex="1" textAlign={{ base: 'center', md: 'left' }}>
-                <Heading as="h2" size="md" color={headingColor} lineHeight="short">
-                  {siteConfig.researchSpotlight.title}
-                </Heading>
-                <Text mt={2} fontSize="sm" color={textColor} lineHeight="tall">
-                  {siteConfig.researchSpotlight.description}
-                </Text>
-              </Box>
-              <Box as="figure" m={0} w="full" maxW="290px">
-                <SimpleGrid columns={2} gap={1}>
-                  {siteConfig.researchSpotlight.images.map(({ file, alt }) => (
-                    <Image key={file} src={withBase(`images/${file}`)} alt={alt}
-                      w="full" aspectRatio={1.55} objectFit="cover" borderRadius="sm" />
-                  ))}
-                </SimpleGrid>
-                <Text as="figcaption" mt={1} fontSize="xs" color={textColor}>
-                  <Link href={siteConfig.researchSpotlight.source} isExternal textDecoration="underline">
-                    {siteConfig.researchSpotlight.caption}
-                  </Link>
-                </Text>
-              </Box>
-            </Stack>
+            <Text color={textColor} fontSize={["sm", "md"]} textAlign={['center', 'center', 'left']}>
+              I study how robots predict the effects of their actions and learn to move in the physical world.
+            </Text>
 
             <Box w="full" borderTop="1px dashed" borderColor={useColorModeValue('gray.200', 'gray.700')} />
 

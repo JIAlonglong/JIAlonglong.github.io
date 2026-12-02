@@ -12,17 +12,6 @@
 
   "title": "Hi, I'm Jialong Liu",
   "avatar": "avatar.jpg",
-  "researchSpotlight": {
-    "title": "Core contributor to Astribot’s LUMO-3 action world model",
-    "description": "I train LUMO-3 at scale on robot manipulation data. I compare its predictions with what the robot actually does, particularly when a grasp fails or an object moves unexpectedly.",
-    "images": [
-      { "file": "astribot-s1-platform.jpg", "alt": "Astribot S1 facing a tabletop with a pen and a cup" },
-      { "file": "astribot-s1-pen.jpg", "alt": "The S1 gripper placing a pink pen into a holder" }
-    ],
-    "caption": "Astribot S1 in our APM experiments",
-    "source": "https://jialonglong.github.io/Anchored-Path-Matching/"
-  },
-
   "terminal": {
     "username": "jialong",
     "rotatingSubtitles": [
