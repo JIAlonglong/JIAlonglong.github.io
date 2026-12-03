@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans/latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 .film {
   --frame-width: min(86vw, 78vh, 520px);
   --lift: clamp(22px, 4vh, 44px);
@@ -15,7 +23,7 @@
   border: 0;
   background: radial-gradient(ellipse at 50% 43%, #14191c, #090b0d 50%, #060708 86%);
   color: #f4f5f6;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 .film[open] { animation-name: dissolve; animation-fill-mode: both; }
 .film::backdrop { background: transparent; }
@@ -60,26 +68,28 @@ html:has(.film[open]) { overflow: hidden; }
 .motto, .signature { left: 0; top: 50%; width: 100%; text-align: center; }
 .motto {
   font-size: var(--type-size);
-  font-weight: 600;
+  font-weight: 550;
   line-height: 1.08;
-  letter-spacing: -.06em;
+  letter-spacing: -.038em;
+  word-spacing: .045em;
   white-space: nowrap;
   animation-name: settle-title;
   animation-timing-function: cubic-bezier(.33,0,.14,1);
 }
-.motto span {
+.motto > span {
   display: inline-block;
   animation: light-word 780ms cubic-bezier(.18,.72,.21,1) both;
 }
-.motto span:nth-child(1) { animation-delay: 140ms; }
-.motto span:nth-child(2) { animation-delay: 1450ms; }
-.motto span:nth-child(3) { animation-delay: 2700ms; }
+.comma { color: #b9c1c6; }
+.motto > span:nth-child(1) { animation-delay: 140ms; }
+.motto > span:nth-child(2) { animation-delay: 1450ms; }
+.motto > span:nth-child(3) { animation-delay: 2700ms; }
 .signature {
   top: calc(50% + var(--type-size) * .55 + 12px);
   color: #bdc5c9;
   font-size: clamp(.95rem, 1.6vw, 1.25rem);
-  font-weight: 500;
-  letter-spacing: .04em;
+  font-weight: 450;
+  letter-spacing: .025em;
   animation-name: sign-off;
 }
 .skip {

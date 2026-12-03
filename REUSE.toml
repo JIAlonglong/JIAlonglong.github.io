@@ -17,3 +17,9 @@ SPDX-License-Identifier = "GPL-3.0-only"
 path = ["public/**", "*.html"]
 SPDX-FileCopyrightText = "2026 Yaoyao(Freax) Qian <limyoonaxi@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-only"
+
+[[annotations]]
+path = "public/fonts/instrument-sans/*"
+precedence = "override"
+SPDX-FileCopyrightText = "2022 The Instrument Sans Project Authors"
+SPDX-License-Identifier = "OFL-1.1"

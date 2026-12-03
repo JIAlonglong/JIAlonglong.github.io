@@ -72,7 +72,9 @@ export default function OpeningFilm() {
         </figure>
       </div>
       <p className={styles.motto}>
-        <span>link,</span>{' '}<span>judge,</span>{' '}<span>learn</span>
+        <span>Link<span className={styles.comma}>,</span></span>{' '}
+        <span>Judge<span className={styles.comma}>,</span></span>{' '}
+        <span>Learn</span>
       </p>
       <p className={styles.signature}>{siteOwner.name.display}</p>
       <button className={styles.skip} type="button" onClick={() => setPlaying(false)}>
