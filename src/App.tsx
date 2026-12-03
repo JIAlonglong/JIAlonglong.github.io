@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import theme from './theme'
 import Layout from './components/Layout'
 import Home from './components/Home'
+import OpeningFilm from './components/OpeningFilm'
 import { siteConfig } from './site.config'
 import './styles/globals.css'
 
@@ -20,6 +21,7 @@ function App() {
   return (
     <ChakraProvider theme={theme}>
       <Router basename={import.meta.env.BASE_URL}>
+        <OpeningFilm />
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />

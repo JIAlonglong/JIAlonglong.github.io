@@ -1,0 +1,130 @@
+.film {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #080b0e;
+  color: #f5f6f7;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.film[open] { animation-name: dissolve; animation-fill-mode: both; }
+.film::backdrop { background: transparent; }
+html:has(.film[open]) { overflow: hidden; }
+
+.hand, .robot, .signature {
+  position: absolute;
+  inset: 0;
+  animation-duration: inherit;
+  animation-fill-mode: both;
+  pointer-events: none;
+}
+
+.hand { animation-name: first-shot; }
+.robot { animation-name: second-shot; }
+.hand img, .robot video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.42);
+  mask-image: linear-gradient(to bottom, #000 54%, rgba(0,0,0,.42) 100%);
+}
+.hand img {
+  object-position: 52% 50%;
+  animation: approach 2500ms cubic-bezier(.2,.6,.3,1) both;
+}
+.robot video { object-position: 58% center; }
+.hand span, .robot span {
+  position: absolute;
+  left: max(7vw, env(safe-area-inset-left));
+  bottom: max(10%, env(safe-area-inset-bottom));
+  max-width: 86%;
+  font-size: clamp(1.55rem, 4vw, 4.15rem);
+  line-height: 1.05;
+  font-weight: 550;
+  letter-spacing: -.045em;
+  text-shadow: 0 1px 18px #0008;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation-name: sign-off;
+}
+.signature p {
+  margin: 0;
+  font-size: clamp(3.4rem, 9vw, 9rem);
+  font-weight: 600;
+  letter-spacing: -.065em;
+  line-height: 1.08;
+}
+.signature span {
+  margin-top: .9rem;
+  font-size: clamp(.88rem, 1.5vw, 1.25rem);
+  letter-spacing: .035em;
+  color: #bdcbd0;
+}
+.skip {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(5vw, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 0 17px;
+  border: 1px solid #ffffff59;
+  border-radius: 999px;
+  background: #0a0d10cc;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.skip span { margin-left: 5px; }
+.skip:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+@keyframes first-shot {
+  0% { opacity: .25; }
+  8%, 28% { opacity: 1; }
+  39%, 100% { opacity: 0; }
+}
+@keyframes approach {
+  from { transform: scale(1.09); }
+  to { transform: scale(1); }
+}
+@keyframes second-shot {
+  0%, 29% { opacity: 0; }
+  40%, 61% { opacity: 1; }
+  72%, 100% { opacity: 0; }
+}
+@keyframes sign-off {
+  0%, 65% { opacity: 0; transform: translateY(10px); }
+  77%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes dissolve {
+  0%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .hand img, .robot video {
+    position: absolute;
+    top: 17%;
+    height: 54%;
+    mask-image: linear-gradient(to bottom, transparent, black 14%, black 78%, transparent);
+  }
+  .hand span, .robot span { bottom: 18%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film[open] { visibility: hidden; }
+  .film[open], .film * { animation: none; }
+}
