@@ -1,4 +1,8 @@
 .film {
+  --frame-width: min(86vw, 78vh, 520px);
+  --lift: clamp(22px, 4vh, 44px);
+  --title-offset: calc(var(--frame-width) * .28125 - var(--lift) + clamp(18px, 3vh, 32px));
+  --type-size: clamp(2.5rem, min(7.5vw, 13vh), 6.25rem);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -9,139 +13,116 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  background: #080b0e;
-  color: #f5f6f7;
+  background: radial-gradient(ellipse at 50% 43%, #14191c, #090b0d 50%, #060708 86%);
+  color: #f4f5f6;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-
 .film[open] { animation-name: dissolve; animation-fill-mode: both; }
 .film::backdrop { background: transparent; }
 html:has(.film[open]) { overflow: hidden; }
 
-.worldModel, .robot, .signature {
+.frame, .motto, .signature, .frame figure {
   position: absolute;
-  inset: 0;
+  margin: 0;
   animation-duration: inherit;
   animation-fill-mode: both;
   pointer-events: none;
 }
-
-.worldModel {
-  width: min(90vw, 112vh, 900px);
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  animation-name: first-shot;
+.frame {
+  width: var(--frame-width);
+  aspect-ratio: 16 / 9;
+  left: 50%;
+  top: calc(50% - var(--lift));
+  translate: -50% -50%;
+  background: #111519;
+  overflow: hidden;
+  animation-name: aperture;
+  animation-timing-function: cubic-bezier(.22,.72,.22,1);
 }
-.worldModel figcaption {
+.frame figure { inset: 0; }
+.frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frame figcaption {
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: .3em .5em;
-  margin-bottom: .38em;
-  font-size: clamp(2rem, 4vw, 3.6rem);
+  gap: .6em;
+  padding: 1.7em 1em .7em;
+  background: linear-gradient(transparent, rgb(0 0 0 / .72));
+  color: white;
+  font-size: clamp(.78rem, 1.3vw, .95rem);
   font-weight: 600;
-  letter-spacing: -.05em;
-  line-height: 1.1;
+  text-align: left;
 }
-.worldModel figcaption span {
-  color: #c5ced4;
-  font-size: clamp(.82rem, 1.3vw, 1.05rem);
-  font-weight: 450;
-  letter-spacing: .02em;
-}
-@media (max-width: 600px) {
-  .worldModel { width: min(90vw, 61vh); }
-}
-.robot { animation-name: second-shot; }
-.robot video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 58% center;
-  filter: saturate(.42);
-  mask-image: linear-gradient(to bottom, #000 54%, rgba(0,0,0,.42) 100%);
-}
-.robot span {
-  position: absolute;
-  left: max(7vw, env(safe-area-inset-left));
-  bottom: max(10%, env(safe-area-inset-bottom));
-  max-width: 86%;
-  font-size: clamp(1.55rem, 4vw, 4.15rem);
-  line-height: 1.05;
-  font-weight: 550;
-  letter-spacing: -.045em;
-  text-shadow: 0 1px 18px #0008;
-}
+.frame figcaption span { color: #eef0f1; font-size: .87em; font-weight: 400; }
+.locomotion { animation-name: change-shot; }
 
-.signature {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  animation-name: sign-off;
-}
-.signature p {
-  margin: 0;
-  font-size: clamp(3.4rem, 9vw, 9rem);
+.motto, .signature { left: 0; top: 50%; width: 100%; text-align: center; }
+.motto {
+  font-size: var(--type-size);
   font-weight: 600;
-  letter-spacing: -.065em;
   line-height: 1.08;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+  animation-name: settle-title;
+  animation-timing-function: cubic-bezier(.33,0,.14,1);
 }
-.signature span {
-  margin-top: .9rem;
-  font-size: clamp(.88rem, 1.5vw, 1.25rem);
-  letter-spacing: .035em;
-  color: #bdcbd0;
+.motto span {
+  display: inline-block;
+  animation: light-word 780ms cubic-bezier(.18,.72,.21,1) both;
+}
+.motto span:nth-child(1) { animation-delay: 140ms; }
+.motto span:nth-child(2) { animation-delay: 1450ms; }
+.motto span:nth-child(3) { animation-delay: 2700ms; }
+.signature {
+  top: calc(50% + var(--type-size) * .55 + 12px);
+  color: #bdc5c9;
+  font-size: clamp(.95rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: .04em;
+  animation-name: sign-off;
 }
 .skip {
   position: absolute;
-  top: max(20px, env(safe-area-inset-top));
-  right: max(5vw, env(safe-area-inset-right));
+  top: max(16px, env(safe-area-inset-top));
+  right: max(4vw, env(safe-area-inset-right));
   min-height: 44px;
-  padding: 0 17px;
-  border: 1px solid #ffffff59;
-  border-radius: 999px;
-  background: #0a0d10cc;
-  color: white;
+  padding: 0 .8rem;
+  border: 0;
+  background: transparent;
+  color: #c4cbd0;
   font: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: .84rem;
   cursor: pointer;
 }
-.skip span { margin-left: 5px; }
-.skip:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.skip span { margin-left: .3rem; }
+.skip:hover { color: white; }
+.skip:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 
-@keyframes first-shot {
-  0% { opacity: .25; }
-  7%, 35% { opacity: 1; }
-  44%, 100% { opacity: 0; }
+@keyframes aperture {
+  0% { clip-path: inset(48% 12% round 4px); opacity: .3; }
+  13%, 68% { clip-path: inset(0 round 8px); opacity: 1; }
+  78%, 100% { clip-path: inset(50% 10% round 4px); opacity: 0; }
 }
-@keyframes second-shot {
-  0%, 35% { opacity: 0; }
-  44%, 64% { opacity: 1; }
-  72%, 100% { opacity: 0; }
+@keyframes change-shot {
+  0%, 37% { opacity: 0; }
+  45%, 100% { opacity: 1; }
+}
+@keyframes light-word {
+  from { opacity: 0; filter: blur(5px); transform: translateY(.13em); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes settle-title {
+  0%, 68% { transform: translateY(var(--title-offset)); }
+  82%, 100% { transform: translateY(-50%); }
 }
 @keyframes sign-off {
-  0%, 65% { opacity: 0; transform: translateY(10px); }
-  77%, 100% { opacity: 1; transform: translateY(0); }
+  0%, 77% { opacity: 0; transform: translateY(5px); }
+  86%, 100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes dissolve {
-  0%, 88% { opacity: 1; }
+  0%, 92% { opacity: 1; }
   100% { opacity: 0; }
-}
-
-@media (max-aspect-ratio: 4/5) {
-  .robot video {
-    position: absolute;
-    top: 17%;
-    height: 54%;
-    mask-image: linear-gradient(to bottom, transparent, black 14%, black 78%, transparent);
-  }
-  .robot span { bottom: 18%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .film[open] { visibility: hidden; }

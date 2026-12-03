@@ -3,11 +3,10 @@ import { useLocation } from 'react-router-dom'
 import { siteOwner } from '@/site.config'
 import { withBase } from '@/utils/asset'
 import styles from './OpeningFilm.module.css'
-import LumoComparison from './LumoComparison'
 
 const seenKey = 'jialong-opening-film-seen'
 const reducedMotion = '(prefers-reduced-motion: reduce)'
-const duration = 4900
+const duration = 6000
 
 function shouldPlay({ pathname, hash, search }: ReturnType<typeof useLocation>) {
   if (pathname !== '/' || hash || window.matchMedia(reducedMotion).matches) return false
@@ -46,7 +45,7 @@ export default function OpeningFilm() {
     const startClip = window.setTimeout(() => {
       // The poster carries the shot when autoplay is unavailable.
       locomotionClip.current?.play().catch(() => {})
-    }, 1700)
+    }, duration * 0.37)
     const endFilm = window.setTimeout(finish, duration)
     return () => {
       window.clearTimeout(startClip)
@@ -60,19 +59,22 @@ export default function OpeningFilm() {
   return (
     <dialog ref={dialog} className={styles.film} aria-label="Jialong Liu’s robotics introduction"
       style={{ animationDuration: duration + 'ms' }} onCancel={() => setPlaying(false)}>
-      <figure className={styles.worldModel} aria-label="LUMO-3 action world model">
-        <figcaption>LUMO-3 <span>Action world model</span></figcaption>
-        <LumoComparison />
-      </figure>
-      <div className={styles.robot} aria-hidden="true">
-        <video ref={locomotionClip} src={withBase('videos/intro/go2.mp4')} poster={withBase('videos/intro/go2.webp')}
-          muted playsInline preload="auto" disablePictureInPicture />
-        <span>Legged locomotion</span>
+      <div className={styles.frame} aria-hidden="true">
+        <figure className={styles.prediction}>
+          <video src={withBase('videos/intro/lumo-prediction.mp4')} poster={withBase('videos/intro/lumo-prediction.webp')}
+            width="320" height="180" autoPlay muted playsInline disablePictureInPicture />
+          <figcaption>LUMO-3 <span>Model prediction</span></figcaption>
+        </figure>
+        <figure className={styles.locomotion}>
+          <video ref={locomotionClip} src={withBase('videos/intro/go2.mp4')} poster={withBase('videos/intro/go2.webp')}
+            width="1024" height="512" muted playsInline preload="auto" disablePictureInPicture />
+          <figcaption>Go2 <span>Legged locomotion</span></figcaption>
+        </figure>
       </div>
-      <div className={styles.signature}>
-        <p>{siteOwner.name.display}</p>
-        <span>Robotics &amp; world models</span>
-      </div>
+      <p className={styles.motto}>
+        <span>link,</span>{' '}<span>judge,</span>{' '}<span>learn</span>
+      </p>
+      <p className={styles.signature}>{siteOwner.name.display}</p>
       <button className={styles.skip} type="button" onClick={() => setPlaying(false)}>
         Skip intro <span aria-hidden="true">→</span>
       </button>
