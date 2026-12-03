@@ -1,0 +1,48 @@
+.arrow {
+  display: inline-block;
+}
+
+.card:focus-within {
+  border-color: var(--chakra-colors-cyan-500);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--chakra-colors-cyan-500);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: border-color 180ms ease-out;
+  }
+
+  .card[data-entered='true'] {
+    animation: card-enter 440ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .arrow {
+    transition: transform 160ms ease-out;
+  }
+
+  .card a:focus-visible .arrow {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .card a:hover .arrow {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0.45;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

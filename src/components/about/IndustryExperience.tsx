@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { Badge, Box, Flex, Heading, Image, Link, Stack, Text, useColorModeValue } from '@chakra-ui/react'
+import { useInView } from 'framer-motion'
 import { projects } from '@/data'
 import { withBase } from '@/utils/asset'
+import styles from './IndustryExperience.module.css'
 
 type IndustryCardProps = {
   projectId: string
@@ -12,6 +14,8 @@ type IndustryCardProps = {
 }
 
 function IndustryCard({ projectId, company, logo, role, children }: IndustryCardProps) {
+  const cardRef = useRef<HTMLElement>(null)
+  const hasEntered = useInView(cardRef, { once: true, amount: 0.12 })
   const border = useColorModeValue('gray.200', 'gray.700')
   const background = useColorModeValue('gray.50', 'gray.800')
   const muted = useColorModeValue('gray.600', 'gray.400')
@@ -19,7 +23,8 @@ function IndustryCard({ projectId, company, logo, role, children }: IndustryCard
   const project = projects.find(item => item.id === projectId)
   if (!project) return null
   return (
-    <Stack as="article" id={projectId} scrollMarginTop="5rem" direction={{ base: 'column', lg: 'row' }}
+    <Stack as="article" ref={cardRef} id={projectId} className={styles.card} data-entered={hasEntered}
+      scrollMarginTop="5rem" direction={{ base: 'column', lg: 'row' }}
       spacing={[4, 6, 8]} p={[4, 5, 7]} align="center" border="1px solid" borderColor={border}
       bg={background} borderRadius="lg">
       <Box flex="1" minW="0">
@@ -35,7 +40,7 @@ function IndustryCard({ projectId, company, logo, role, children }: IndustryCard
           {project.extraLinks?.map(link => (
             <Link key={link.url} color={accent} fontWeight="semibold"
               href={link.url.startsWith('/') ? withBase(link.url) : link.url}>
-              {link.label} →
+              {link.label} <span aria-hidden="true" className={styles.arrow}>→</span>
             </Link>
           ))}
         </Flex>
