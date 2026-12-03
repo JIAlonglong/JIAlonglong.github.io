@@ -21,18 +21,19 @@ function App() {
   return (
     <ChakraProvider theme={theme}>
       <Router basename={import.meta.env.BASE_URL}>
-        <OpeningFilm />
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            {features.publications && <Route path="/publications" element={<Publications />} />}
-            {features.projects && <Route path="/projects" element={<Projects />} />}
-            {features.articles && <Route path="/articles" element={<Articles />} />}
-            {features.experience && <Route path="/experience" element={<Experience />} />}
-            {features.guide !== false && <Route path="/guide" element={<GuideLanding />} />}
-            {features.guide !== false && <Route path="/docs" element={<GuideDocs />} />}
-          </Routes>
-        </Layout>
+        <OpeningFilm>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              {features.publications && <Route path="/publications" element={<Publications />} />}
+              {features.projects && <Route path="/projects" element={<Projects />} />}
+              {features.articles && <Route path="/articles" element={<Articles />} />}
+              {features.experience && <Route path="/experience" element={<Experience />} />}
+              {features.guide !== false && <Route path="/guide" element={<GuideLanding />} />}
+              {features.guide !== false && <Route path="/docs" element={<GuideDocs />} />}
+            </Routes>
+          </Layout>
+        </OpeningFilm>
       </Router>
     </ChakraProvider>
   )

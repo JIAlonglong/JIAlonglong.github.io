@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { withBase } from '@/utils/asset'
 import DynamicIcon from '../DynamicIcon'
 import LumoDemoButton from './LumoDemoButton'
+import { ReplayIntroButton } from '../OpeningFilm'
 import type { Research } from '@/types'
 import { siteOwner, siteConfig, heroSocialIcons } from '@/site.config'
 
@@ -114,6 +115,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
             <Text color={textColor} fontSize={["sm", "md"]} textAlign={['center', 'center', 'left']}>
               I study how robots predict the effects of their actions and learn to move in the physical world.
             </Text>
+            <ReplayIntroButton />
 
             <Box w="full" borderTop="1px dashed" borderColor={useColorModeValue('gray.200', 'gray.700')} />
 

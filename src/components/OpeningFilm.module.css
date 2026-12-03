@@ -108,6 +108,18 @@ html:has(.film[open]) { overflow: hidden; }
 .skip span { margin-left: .3rem; }
 .skip:hover { color: white; }
 .skip:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 28px;
+  color: inherit;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.replay:hover { text-decoration: underline; }
+.replay:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 @keyframes aperture {
   0% { clip-path: inset(48% 12% round 4px); opacity: .3; }
@@ -135,6 +147,6 @@ html:has(.film[open]) { overflow: hidden; }
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .film[open] { visibility: hidden; }
-  .film[open], .film * { animation: none; }
+  .film[open]:not([data-manual]) { visibility: hidden; }
+  .film[open]:not([data-manual]), .film:not([data-manual]) * { animation: none; }
 }
