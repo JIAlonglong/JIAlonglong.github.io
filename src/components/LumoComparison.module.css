@@ -1,0 +1,17 @@
+.comparison { position: relative; width: 100%; }
+.comparison video { display: block; width: 100%; height: auto; background: #10171b; }
+.trial, .prediction {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  padding: 2px 6px;
+  background: #0c151be6;
+  color: #fff;
+  border-radius: 3px;
+  font: 500 clamp(.68rem, 1vw, .85rem)/1.4 system-ui, sans-serif;
+  pointer-events: none;
+}
+.prediction { left: calc(50% + 5px); }
+@media (max-width: 600px) {
+  .prediction { left: 5px; top: calc(50% + 5px); }
+}

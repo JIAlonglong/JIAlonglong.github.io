@@ -1,4 +1,4 @@
-import { Box, VStack, Heading, Text, useColorModeValue, Link, HStack, Container, Badge, Flex, Image, Collapse, useDisclosure, Modal, ModalOverlay, ModalContent, ModalBody, ModalCloseButton } from '@chakra-ui/react'
+import { Box, VStack, Heading, Text, useColorModeValue, Link, HStack, Container, Flex, Image, Collapse, useDisclosure, Modal, ModalOverlay, ModalContent, ModalBody, ModalCloseButton } from '@chakra-ui/react'
 import { useMemo } from 'react'
 import { research, experience, news, about, publications, institutionLogos } from '../data'
 import { siteConfig, selectedPublicationIds } from '@/site.config'
@@ -10,7 +10,7 @@ import IndustryExperience from './about/IndustryExperience'
 import UndergraduateHighlights from './about/UndergraduateHighlights'
 import Footer from './about/Footer'
 import VisitorMap from './about/VisitorMap'
-import NewsTimeline from './about/NewsTimeline'
+import RecentUpdates from './about/RecentUpdates'
 import AccomplishmentsTerminal from './AccomplishmentsTerminal'
 
 // Parse **bold** markers in text
@@ -349,17 +349,7 @@ export default function About() {
         <Box w="full" py={[2, 2, 3]}>
           <Container maxW={["full", "full", "7xl"]} px={[2, 4, 8]}>
             <VStack spacing={[2, 3, 4]} align="stretch">
-              {/* News Section */}
-              <Box w="full">
-                <Flex align="center" gap={3} mb={4}>
-                  <Box h="2px" w="20px" bg="cyan.400" borderRadius="full" flexShrink={0} />
-                  <Heading size="md" fontWeight="semibold">Recent Updates</Heading>
-                  <Badge colorScheme="green" variant="subtle" fontSize="2xs" fontFamily="mono">News</Badge>
-                  <Box flex="1" h="1px" bg={useColorModeValue('gray.200', 'gray.700')} />
-                </Flex>
-
-                <NewsTimeline news={sortedNews} showHeader={false} />
-              </Box>
+              <RecentUpdates news={sortedNews} />
 
               {/* Main Content Sections */}
               <VStack spacing={[6, 8, 10]} align="stretch" mt={[4, 6, 8]}>

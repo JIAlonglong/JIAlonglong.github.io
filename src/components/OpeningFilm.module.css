@@ -45,23 +45,14 @@ html:has(.film[open]) { overflow: hidden; }
   letter-spacing: -.05em;
   line-height: 1.1;
 }
-.worldModel figcaption span, .columns {
+.worldModel figcaption span {
   color: #c5ced4;
   font-size: clamp(.82rem, 1.3vw, 1.05rem);
   font-weight: 450;
   letter-spacing: .02em;
 }
-.worldModel video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-}
-.columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: .55rem;
-  text-align: center;
+@media (max-width: 600px) {
+  .worldModel { width: min(90vw, 61vh); }
 }
 .robot { animation-name: second-shot; }
 .robot video {

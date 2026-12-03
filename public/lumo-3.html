@@ -27,6 +27,7 @@
     #progress{grid-template-columns:1fr}
     #progress>div{grid-row:1}
     #progress video{aspect-ratio:10/3}
+    #prediction video{aspect-ratio:auto 32/9}
     figcaption,.label{font-size:.85rem;color:var(--muted);margin-top:.5rem}
     .label{color:var(--mint);margin:0}
     h2{font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.16;letter-spacing:-.025em;margin:.45rem 0 .8rem}
@@ -63,11 +64,11 @@
   </article>
   <article id="prediction" aria-labelledby="prediction-title">
     <figure>
-      <video controls muted loop playsinline preload="none" poster="videos/lumo-3/outcome-comparison.jpg" aria-labelledby="prediction-title" aria-describedby="prediction-caption" src="videos/lumo-3/outcome-comparison.mp4"></video>
-      <figcaption id="prediction-caption">Left column: recorded robot actions. Right column: predicted outcomes for those actions.</figcaption>
+      <video controls muted loop playsinline preload="none" poster="videos/lumo-3/tray-transfer.jpg" aria-labelledby="prediction-title" aria-describedby="prediction-caption" src="videos/lumo-3/tray-transfer.mp4"></video>
+      <figcaption id="prediction-caption">Recorded robot trial on the left, LUMO-3 prediction on the right.</figcaption>
     </figure>
-    <div><p class="label">03 / 04</p><h2 id="prediction-title">What happens after contact?</h2>
-      <p>I compare the model’s predictions with real executions. Watch the egg as the gripper moves away in the top row, and the yellow helmet as the robot lowers it toward the toy in the bottom row.</p></div>
+    <div><p class="label">03 / 04</p><h2 id="prediction-title">Moving an object to the tray</h2>
+      <p>Watch the gripper pick up the yellow object and carry it toward the wooden tray. The two views show the same action over the same interval.</p></div>
   </article>
   <article id="progress" aria-labelledby="progress-title">
     <figure>

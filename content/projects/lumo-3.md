@@ -7,7 +7,7 @@ tags: [World Models, Robot Manipulation, Large-Scale Training, Progress Scoring]
 role: core-contributor
 badge: Ongoing
 featured: true
-featuredImage: /videos/lumo-3/outcome-comparison.jpg
+featuredImage: /videos/lumo-3/tray-transfer.jpg
 extraLinks:
   - label: Project demos
     url: /lumo-3.html

@@ -64,12 +64,12 @@ export default function IndustryExperience() {
       <Stack spacing={4}>
         <IndustryCard projectId="lumo-3" company="Astribot" logo="astribot.png"
           role="Robot Algorithm Researcher · Apr 2026 – present">
-          <video aria-label="Robot trial and world model prediction" controls autoPlay muted loop playsInline
-            poster={withBase('videos/lumo-3/outcome-comparison.jpg')} width="640" height="360"
+          <video aria-label="Recorded robot trial and simulation replay" controls autoPlay muted loop playsInline
+            poster={withBase('videos/lumo-3/scene-replay.jpg')} width="640" height="360"
             style={{ width: '100%', height: 'auto', borderRadius: 6 }}>
-            <source src={withBase('videos/lumo-3/outcome-comparison.mp4')} type="video/mp4" />
+            <source src={withBase('videos/lumo-3/scene-replay.mp4')} type="video/mp4" />
           </video>
-          <Text as="figcaption" mt={2}>Recorded trials on the left, LUMO-3 predictions on the right.</Text>
+          <Text as="figcaption" mt={2}>Head and wrist cameras show the robot trial above and the simulation replay below.</Text>
         </IndustryCard>
         <IndustryCard projectId="botyard-hand-control" company="Botyard AI" logo="botyard.webp"
           role="Robotic Software Engineer Intern · Apr – Jun 2025 · Shenzhen">

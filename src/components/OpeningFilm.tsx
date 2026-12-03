@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { siteOwner } from '@/site.config'
 import { withBase } from '@/utils/asset'
 import styles from './OpeningFilm.module.css'
+import LumoComparison from './LumoComparison'
 
 const seenKey = 'jialong-opening-film-seen'
 const reducedMotion = '(prefers-reduced-motion: reduce)'
@@ -61,10 +62,7 @@ export default function OpeningFilm() {
       style={{ animationDuration: duration + 'ms' }} onCancel={() => setPlaying(false)}>
       <figure className={styles.worldModel} aria-label="LUMO-3 action world model">
         <figcaption>LUMO-3 <span>Action world model</span></figcaption>
-        <video src={withBase('videos/lumo-3/outcome-comparison.mp4')}
-          poster={withBase('videos/lumo-3/outcome-comparison.jpg')} aria-label="Recorded robot actions on the left and LUMO-3 predictions on the right"
-          muted autoPlay playsInline preload="auto" disablePictureInPicture />
-        <div className={styles.columns} aria-hidden="true"><span>Robot trial</span><span>Model prediction</span></div>
+        <LumoComparison />
       </figure>
       <div className={styles.robot} aria-hidden="true">
         <video ref={locomotionClip} src={withBase('videos/intro/go2.mp4')} poster={withBase('videos/intro/go2.webp')}

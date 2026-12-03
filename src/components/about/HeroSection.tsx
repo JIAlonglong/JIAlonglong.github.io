@@ -2,6 +2,7 @@ import { Box, VStack, Text, useColorModeValue, Image, HStack, Container, Stack, 
 import { motion } from 'framer-motion'
 import { withBase } from '@/utils/asset'
 import DynamicIcon from '../DynamicIcon'
+import LumoComparison from '../LumoComparison'
 import { siteOwner, siteConfig, heroSocialIcons } from '@/site.config'
 
 const MotionBox = motion(Box)
@@ -51,7 +52,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
           align="center"
           justify="space-between"
         >
-          <VStack spacing={[2, 3]} align={['center', 'center', 'flex-start']} flex="1">
+          <VStack spacing={[2, 3]} align={['center', 'center', 'flex-start']} flex="1" minW={0} w="full">
             <MotionText
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -119,6 +120,17 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
             <Text color={textColor} fontSize={["sm", "md"]} textAlign={['center', 'center', 'left']}>
               I study how robots predict the effects of their actions and learn to move in the physical world.
             </Text>
+
+            <Box as="figure" w="full" my={2} aria-labelledby="featured-lumo-title">
+              <Flex align="baseline" justify="space-between" wrap="wrap" columnGap={3} mb={2}>
+                <Heading as="h2" id="featured-lumo-title" size="md">LUMO-3 action world model</Heading>
+                <Link href={withBase('lumo-3.html#prediction')} color={headingColor} fontSize="sm" textDecoration="underline">Project demos →</Link>
+              </Flex>
+              <LumoComparison controls />
+              <Text as="figcaption" mt={2} fontSize="sm" color={textColor}>
+                As the gripper carries the yellow object toward the tray, compare its path in the recording and the prediction.
+              </Text>
+            </Box>
 
             <Box w="full" borderTop="1px dashed" borderColor={useColorModeValue('gray.200', 'gray.700')} />
 
@@ -207,6 +219,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
             </Flex>
           </VStack>
           <MotionBox
+            alignSelf={{ base: 'center', md: 'flex-start' }}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
