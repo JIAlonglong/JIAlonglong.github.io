@@ -2,19 +2,12 @@ import { Box, VStack, Text, useColorModeValue, Image, HStack, Container, Stack, 
 import { motion } from 'framer-motion'
 import { withBase } from '@/utils/asset'
 import DynamicIcon from '../DynamicIcon'
-import LumoComparison from '../LumoComparison'
+import LumoDemoButton from './LumoDemoButton'
+import type { Research } from '@/types'
 import { siteOwner, siteConfig, heroSocialIcons } from '@/site.config'
 
 const MotionBox = motion(Box)
 const MotionText = motion(Text)
-
-interface ResearchItem {
-  lab: string
-  emoji: string
-  advisor?: string
-  focus: string
-  link: string
-}
 
 interface EducationItem {
   course: string
@@ -26,7 +19,7 @@ interface EducationItem {
 interface HeroSectionProps {
   title: string
   avatar: string
-  research?: ResearchItem[]
+  research?: Research['currentResearch']
   researchLogos?: Record<string, string>
   education?: EducationItem[]
   educationLogos?: Record<string, string>
@@ -36,6 +29,7 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
   const headingColor = useColorModeValue('gray.800', 'white')
   const textColor = useColorModeValue('gray.600', 'gray.400')
   const bg = useColorModeValue('gray.50', 'gray.900')
+  const researchHover = useColorModeValue('gray.100', 'gray.700')
   const accentBg = useColorModeValue('blue.50', 'blue.900')
 
   return (
@@ -121,17 +115,6 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
               I study how robots predict the effects of their actions and learn to move in the physical world.
             </Text>
 
-            <Box as="figure" w="full" my={2} aria-labelledby="featured-lumo-title">
-              <Flex align="baseline" justify="space-between" wrap="wrap" columnGap={3} mb={2}>
-                <Heading as="h2" id="featured-lumo-title" size="md">LUMO-3 action world model</Heading>
-                <Link href={withBase('lumo-3.html#prediction')} color={headingColor} fontSize="sm" textDecoration="underline">Project demos →</Link>
-              </Flex>
-              <LumoComparison controls />
-              <Text as="figcaption" mt={2} fontSize="sm" color={textColor}>
-                As the gripper carries the yellow object toward the tray, compare its path in the recording and the prediction.
-              </Text>
-            </Box>
-
             <Box w="full" borderTop="1px dashed" borderColor={useColorModeValue('gray.200', 'gray.700')} />
 
             {/* Research & Education compact section */}
@@ -142,26 +125,29 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                     <Heading size="xs" color={textColor} textTransform="uppercase" letterSpacing="wider" fontSize="2xs">
                       Current Research
                     </Heading>
-                    {research.map((item, index) => {
+                    {research.map(item => {
                       const logo = researchLogos[item.lab]
                       return (
-                        <Link key={index} href={item.link} isExternal _hover={{ textDecoration: 'none' }} w="full">
-                          <HStack spacing={2.5} p={2} borderRadius="md" transition="all 0.2s" _hover={{ bg: useColorModeValue('gray.100', 'gray.700') }}>
-                            {logo ? (
-                              <Image src={logo} alt={item.lab} w="28px" h="28px" borderRadius="sm" objectFit="contain" flexShrink={0} />
-                            ) : (
-                              <Flex w="28px" h="28px" borderRadius="sm" bg={accentBg} align="center" justify="center" flexShrink={0}>
-                                <Text fontSize="sm">{item.emoji}</Text>
-                              </Flex>
-                            )}
-                            <VStack align="start" spacing={0} flex={1}>
-                              <Text fontSize={["xs", "sm"]} fontWeight="medium" lineHeight="short" color={headingColor}>{item.lab}</Text>
-                              <Text fontSize="2xs" color={textColor} lineHeight="short" noOfLines={1}>
-                                {item.advisor ? `w/ ${item.advisor}` : item.focus}
-                              </Text>
-                            </VStack>
-                          </HStack>
-                        </Link>
+                        <Box key={item.link} w="full">
+                          <Link href={item.link} isExternal display="block" _hover={{ textDecoration: 'none' }}>
+                            <HStack spacing={2.5} p={2} borderRadius="md" transition="all 0.2s" _hover={{ bg: researchHover }}>
+                              {logo ? (
+                                <Image src={logo} alt={item.lab} w="28px" h="28px" borderRadius="sm" objectFit="contain" flexShrink={0} />
+                              ) : (
+                                <Flex w="28px" h="28px" borderRadius="sm" bg={accentBg} align="center" justify="center" flexShrink={0}>
+                                  <Text fontSize="sm">{item.emoji}</Text>
+                                </Flex>
+                              )}
+                              <VStack align="start" spacing={0} flex={1}>
+                                <Text fontSize={["xs", "sm"]} fontWeight="medium" lineHeight="short" color={headingColor}>{item.lab}</Text>
+                                <Text fontSize="2xs" color={textColor} lineHeight="short" noOfLines={1}>
+                                  {item.advisor ? `w/ ${item.advisor}` : item.focus}
+                                </Text>
+                              </VStack>
+                            </HStack>
+                          </Link>
+                          {item.projectId === 'lumo-3' && <Box ps="46px"><LumoDemoButton /></Box>}
+                        </Box>
                       )
                     })}
                   </VStack>
@@ -219,7 +205,6 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
             </Flex>
           </VStack>
           <MotionBox
-            alignSelf={{ base: 'center', md: 'flex-start' }}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}

@@ -32,6 +32,7 @@ export interface Research {
     advisor?: string
     focus: string
     link: string
+    projectId?: string
     institution?: string
   }[]
 }
