@@ -18,7 +18,7 @@
 .film::backdrop { background: transparent; }
 html:has(.film[open]) { overflow: hidden; }
 
-.hand, .robot, .signature {
+.worldModel, .robot, .signature {
   position: absolute;
   inset: 0;
   animation-duration: inherit;
@@ -26,22 +26,54 @@ html:has(.film[open]) { overflow: hidden; }
   pointer-events: none;
 }
 
-.hand { animation-name: first-shot; }
+.worldModel {
+  width: min(90vw, 112vh, 900px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation-name: first-shot;
+}
+.worldModel figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .3em .5em;
+  margin-bottom: .38em;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1.1;
+}
+.worldModel figcaption span, .columns {
+  color: #c5ced4;
+  font-size: clamp(.82rem, 1.3vw, 1.05rem);
+  font-weight: 450;
+  letter-spacing: .02em;
+}
+.worldModel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: .55rem;
+  text-align: center;
+}
 .robot { animation-name: second-shot; }
-.hand img, .robot video {
+.robot video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 58% center;
   filter: saturate(.42);
   mask-image: linear-gradient(to bottom, #000 54%, rgba(0,0,0,.42) 100%);
 }
-.hand img {
-  object-position: 52% 50%;
-  animation: approach 2500ms cubic-bezier(.2,.6,.3,1) both;
-}
-.robot video { object-position: 58% center; }
-.hand span, .robot span {
+.robot span {
   position: absolute;
   left: max(7vw, env(safe-area-inset-left));
   bottom: max(10%, env(safe-area-inset-bottom));
@@ -94,16 +126,12 @@ html:has(.film[open]) { overflow: hidden; }
 
 @keyframes first-shot {
   0% { opacity: .25; }
-  8%, 28% { opacity: 1; }
-  39%, 100% { opacity: 0; }
-}
-@keyframes approach {
-  from { transform: scale(1.09); }
-  to { transform: scale(1); }
+  7%, 35% { opacity: 1; }
+  44%, 100% { opacity: 0; }
 }
 @keyframes second-shot {
-  0%, 29% { opacity: 0; }
-  40%, 61% { opacity: 1; }
+  0%, 35% { opacity: 0; }
+  44%, 64% { opacity: 1; }
   72%, 100% { opacity: 0; }
 }
 @keyframes sign-off {
@@ -116,13 +144,13 @@ html:has(.film[open]) { overflow: hidden; }
 }
 
 @media (max-aspect-ratio: 4/5) {
-  .hand img, .robot video {
+  .robot video {
     position: absolute;
     top: 17%;
     height: 54%;
     mask-image: linear-gradient(to bottom, transparent, black 14%, black 78%, transparent);
   }
-  .hand span, .robot span { bottom: 18%; }
+  .robot span { bottom: 18%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .film[open] { visibility: hidden; }

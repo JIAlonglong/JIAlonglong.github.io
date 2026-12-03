@@ -24,7 +24,7 @@ export default function OpeningFilm() {
   const [entry] = useState(location)
   const [playing, setPlaying] = useState(() => shouldPlay(location))
   const dialog = useRef<HTMLDialogElement>(null)
-  const clip = useRef<HTMLVideoElement>(null)
+  const locomotionClip = useRef<HTMLVideoElement>(null)
 
   useLayoutEffect(() => {
     if (!playing) return
@@ -44,8 +44,8 @@ export default function OpeningFilm() {
     preference.addEventListener('change', onPreferenceChange)
     const startClip = window.setTimeout(() => {
       // The poster carries the shot when autoplay is unavailable.
-      clip.current?.play().catch(() => {})
-    }, 1350)
+      locomotionClip.current?.play().catch(() => {})
+    }, 1700)
     const endFilm = window.setTimeout(finish, duration)
     return () => {
       window.clearTimeout(startClip)
@@ -59,12 +59,15 @@ export default function OpeningFilm() {
   return (
     <dialog ref={dialog} className={styles.film} aria-label="Jialong Liu’s robotics introduction"
       style={{ animationDuration: duration + 'ms' }} onCancel={() => setPlaying(false)}>
-      <div className={styles.hand} aria-hidden="true">
-        <img src={withBase('images/botyard/gaoshan-s1-demo.webp')} alt="" />
-        <span>Dexterous manipulation</span>
-      </div>
+      <figure className={styles.worldModel} aria-label="LUMO-3 action world model">
+        <figcaption>LUMO-3 <span>Action world model</span></figcaption>
+        <video src={withBase('videos/lumo-3/outcome-comparison.mp4')}
+          poster={withBase('videos/lumo-3/outcome-comparison.jpg')} aria-label="Recorded robot actions on the left and LUMO-3 predictions on the right"
+          muted autoPlay playsInline preload="auto" disablePictureInPicture />
+        <div className={styles.columns} aria-hidden="true"><span>Robot trial</span><span>Model prediction</span></div>
+      </figure>
       <div className={styles.robot} aria-hidden="true">
-        <video ref={clip} src={withBase('videos/intro/go2.mp4')} poster={withBase('videos/intro/go2.webp')}
+        <video ref={locomotionClip} src={withBase('videos/intro/go2.mp4')} poster={withBase('videos/intro/go2.webp')}
           muted playsInline preload="auto" disablePictureInPicture />
         <span>Legged locomotion</span>
       </div>
