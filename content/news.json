@@ -1,5 +1,18 @@
 [
   {
+    "type": "position",
+    "badge": "Incoming",
+    "icon": "FaUniversity",
+    "iconColor": "purple.400",
+    "title": "Incoming Embodied AI Research Intern at EngineAI (众擎)",
+    "description": "Will join EngineAI (众擎) in Shenzhen as an Embodied AI Research Intern (Incoming, Jan 2027). Expected focus: Whole-Body Control (WBC) and Mobile Manipulation.",
+    "date": "Jan 2027",
+    "sortDate": "2027-01",
+    "links": [
+      { "text": "EngineAI", "url": "https://www.engineai.com.cn", "icon": "FaLink" }
+    ]
+  },
+  {
     "type": "publication",
     "badge": "arXiv 2026",
     "icon": "FaFileAlt",

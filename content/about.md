@@ -25,6 +25,11 @@ journeyPhases:
     org: Astribot (Frontier Tech Exploration Center AI Lab)
     description: As a **core contributor to LUMO-3**, I work on large-scale training for a world model that predicts the effects of robot actions. I build simulation scenes, collect trajectories, and check predicted outcomes against real robot trials.
     tags: [World Models, Large-Scale Training, Robot Manipulation]
+  - period: "Incoming, Jan 2027"
+    title: Incoming Embodied AI Research Intern
+    org: EngineAI (众擎)
+    description: Incoming Embodied AI Research Intern at EngineAI (众擎) in Shenzhen. Expected focus on Whole-Body Control (WBC) and Mobile Manipulation.
+    tags: [Whole-Body Control, Mobile Manipulation, Embodied AI]
 mentorship:
   heading: Collaborators
   description: Open to collaboration on embodied AI, LLM agents, and intelligent robot systems.

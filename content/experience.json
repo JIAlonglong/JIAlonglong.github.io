@@ -18,6 +18,21 @@
   ],
   "timeline": [
     {
+      "title": "Incoming Embodied AI Research Intern",
+      "company": "EngineAI (众擎)",
+      "companyUrl": "https://www.engineai.com.cn",
+      "location": "Shenzhen, China",
+      "start": "2027-01",
+      "end": "Present",
+      "category": "industry",
+      "roleType": "research",
+      "isCurrent": true,
+      "summary": "Incoming Embodied AI Research Intern (Jan 2027). Expected focus: Whole-Body Control (WBC) and Mobile Manipulation.",
+      "highlights": [
+        "Expected focus on Whole-Body Control (WBC) and Mobile Manipulation."
+      ]
+    },
+    {
       "title": "Robot Algorithm Researcher",
       "company": "Astribot (Frontier Tech Exploration Center AI Lab)",
       "companyUrl": "https://astribot.com",
